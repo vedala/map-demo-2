@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import maplibregl from "maplibre-gl";
+import "./Map.css";
 
 const MAPTILER_KEY = import.meta.env.VITE_MAPTILER_KEY;
 const STYLE_URL = `https://api.maptiler.com/maps/dataviz/style.json?key=${MAPTILER_KEY}`;
