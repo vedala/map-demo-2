@@ -1,0 +1,24 @@
+.control-button {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: white;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.15);
+  border-radius: 0.25rem;
+  border: 1px solid #777;
+}
+
+.zoom-in {
+  top: 1rem;
+  right: 1rem;
+}
+
+.zoom-out {
+  top: 3rem;
+  right: 1rem;
+}
+
+.center {
+  top: 5rem;
+  right: 1rem;
+}
