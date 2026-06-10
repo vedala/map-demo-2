@@ -8,6 +8,10 @@
   border: 1px solid #777;
 }
 
+.control-button:hover {
+  background: #f0f0f0;
+}
+
 .zoom-in {
   top: 1rem;
   right: 1rem;
