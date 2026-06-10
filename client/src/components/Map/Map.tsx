@@ -5,7 +5,11 @@ import "./Map.css";
 const MAPTILER_KEY = import.meta.env.VITE_MAPTILER_KEY;
 const STYLE_URL = `https://api.maptiler.com/maps/dataviz/style.json?key=${MAPTILER_KEY}`;
 
-function Map() {
+interface MapProps {
+  onMapReady: (map: maplibregl.Map) => void
+}
+
+function Map({ onMapReady }: MapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
 
@@ -22,6 +26,7 @@ function Map() {
     });
 
     mapRef.current = map;
+    map.on('load', () => onMapReady(map));
 
     return () => {
       map.remove();
