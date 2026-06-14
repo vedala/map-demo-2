@@ -1,3 +1,5 @@
+import "./SearchBar.css";
+
 interface SearchBarProps {
   queryString: string
   onChange: (value: string) => void
@@ -5,12 +7,18 @@ interface SearchBarProps {
 
 function SearchBar({ queryString, onChange }: SearchBarProps) {
   return (
-    <input
-      type="text"
-      value={queryString}
-      onChange ={(e) => onChange(e.target.value)}
-      placeholder="Search for places..."
-    />
+    <div className="search-bar">
+      <input
+        type="text"
+        value={queryString}
+        onChange ={(e) => onChange(e.target.value)}
+        placeholder="Search for places..."
+      />
+      {queryString && (
+        <button onClick={() => onChange('')}>x</button>
+      )}
+    </div>
+
   );
 }
 
