@@ -1,16 +1,17 @@
 import type { GeocodingResult } from "../../services/geocoding";
 import "../SearchBar/SearchBar";
 import SearchBar from "../SearchBar/SearchBar";
+import SearchResults from "../SearchResults/SearchResults";
 import "./Sidebar.css";
 
 interface SidebarProps {
   queryString: string
   onQueryStringChange: (value: string) => void
   results: GeocodingResult[]
-  loading: boolean
+  onSelectResult: (result: GeocodingResult) => void
 }
 
-function Sidebar({ queryString, onQueryStringChange }: SidebarProps) {
+function Sidebar({ queryString, onQueryStringChange, results, onSelectResult }: SidebarProps) {
 
   return (
     <div className="sidebar">
@@ -18,6 +19,10 @@ function Sidebar({ queryString, onQueryStringChange }: SidebarProps) {
       <SearchBar
         queryString={queryString}
         onChange={onQueryStringChange}
+      />
+      <SearchResults
+        results={results}
+        onSelectResult={onSelectResult}
       />
     </div>
   );

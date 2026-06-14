@@ -4,16 +4,20 @@ import Sidebar from "./components/Sidebar/Sidebar";
 import Controls from "./components/Controls/Controls";
 import { useSearch } from "./hooks/useSearch";
 import "./App.css";
+import type { GeocodingResult } from "./services/geocoding";
 
 function App() {
   const mapRef = useRef<maplibregl.Map | null>(null)
   const [queryString, setQueryString] = useState<string>("");
-  const { results, loading } = useSearch(queryString);
+  const { results } = useSearch(queryString);
 
   const handleZoomIn = () => mapRef.current?.zoomIn();
   const handleZoomOut = () => mapRef.current?.zoomOut();
   const handleCenter = () => mapRef.current?.flyTo({ center: [0, 20], zoom: 2 });
 
+  const onSelectResult = (result: GeocodingResult) => {
+    console.log("onSelectResult:", result);
+  }
   return (
     <div className="app">
       <Map onMapReady={(map) => { mapRef.current = map}} />
@@ -21,7 +25,7 @@ function App() {
         queryString={queryString}
         onQueryStringChange={setQueryString}
         results={results}
-        loading={loading}
+        onSelectResult={onSelectResult}
       />
       <Controls
         onZoomIn={handleZoomIn}

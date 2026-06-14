@@ -15,12 +15,12 @@ export async function searchPlaces(queryString: string): Promise<GeocodingResult
         'User-Agent': 'maps-demo-2'
       }
     });
-    console.log(response.data);
     places = response.data;
   } catch (error) {
     console.error(`Error in call to nominatim:`, (error as Error).message);
     places = [];
   }
 
+console.log("places=", places);
   return places;
 }
