@@ -1,4 +1,5 @@
 import type { GeocodingResult } from "../../services/geocoding";
+import "./SearchResults.css";
 
 interface SearchResultsProps {
   results: GeocodingResult[]
