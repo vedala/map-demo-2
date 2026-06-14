@@ -32,6 +32,8 @@ function App() {
       center: [lon, lat],
       zoom: 14,
     });
+
+    setQueryString("");
   }
 
   return (
