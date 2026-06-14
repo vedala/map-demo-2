@@ -1,3 +1,4 @@
+import type { GeocodingResult } from "../../services/geocoding";
 import "../SearchBar/SearchBar";
 import SearchBar from "../SearchBar/SearchBar";
 import "./Sidebar.css";
@@ -5,6 +6,8 @@ import "./Sidebar.css";
 interface SidebarProps {
   queryString: string
   onQueryStringChange: (value: string) => void
+  results: GeocodingResult[]
+  loading: boolean
 }
 
 function Sidebar({ queryString, onQueryStringChange }: SidebarProps) {

@@ -1,14 +1,13 @@
 import axios from "axios";
 
-interface GeocodingResult {
+export interface GeocodingResult {
   display_name: string
   lat: string
   lon: string
 }
 
-async function searchPlaces(queryString: string): Promise<GeocodingResult[]> {
-  console.log("queryString=", queryString);
-  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${encodeURIComponent(query)}`;
+export async function searchPlaces(queryString: string): Promise<GeocodingResult[]> {
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${encodeURIComponent(queryString)}`;
   let places;
   try {
     const response = await axios.get(url, {
@@ -19,11 +18,9 @@ async function searchPlaces(queryString: string): Promise<GeocodingResult[]> {
     console.log(response.data);
     places = response.data;
   } catch (error) {
-    console.error(`Error in call to nominatim:`, error.message);
+    console.error(`Error in call to nominatim:`, (error as Error).message);
     places = [];
   }
 
   return places;
 }
-
-export default searchPlaces;
