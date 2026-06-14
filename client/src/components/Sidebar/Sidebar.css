@@ -11,3 +11,8 @@
   padding: 1rem;
   overflow-y: auto;
 }
+
+.sidebar h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
