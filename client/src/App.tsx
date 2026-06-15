@@ -124,7 +124,14 @@ function App() {
       [[Infinity, Infinity], [-Infinity, -Infinity]] as [[number, number], [number, number]]
     );
 
-    map.fitBounds(bounds, { padding: 80 });
+    map.fitBounds(bounds, {
+      padding: {
+        top: 80,
+        bottom: 80,
+        left: 460,
+        right: 80,
+      }
+    });
   }, [routeResult]);
 
   return (
