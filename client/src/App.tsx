@@ -6,6 +6,7 @@ import Controls from "./components/Controls/Controls";
 import { useSearch } from "./hooks/useSearch";
 import "./App.css";
 import type { GeocodingResult } from "./services/geocoding";
+import { getRoute } from "./services/routing";
 
 function App() {
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -15,6 +16,9 @@ function App() {
   const { results } = useSearch(queryString);
   const [origin, setOrigin] = useState<string>("");
   const [destination, setDestination] = useState<string>("");
+  const [routeResult, setRouteResult] = useState<RouteResult | null>(null);
+
+  const travelMode = "driving";
 
   const handleZoomIn = () => mapRef.current?.zoomIn();
   const handleZoomOut = () => mapRef.current?.zoomOut();
@@ -38,8 +42,22 @@ function App() {
     setQueryString("");
   }
 
-  const handleGetDirections = () => {
-    console.log(`Get directions called with origin=${origin}, destination=${destination}`);
+  const handleGetDirections = async () => {
+    if (!origin || !destination) return;
+
+    try {
+      const result = await getRoute(
+        [parseFloat(origin.split(',')[1]), parseFloat(origin.split(',')[0])],
+        [parseFloat(destination.split(',')[1]), parseFloat(destination.split(',')[0])],
+        travelMode
+      )
+
+      if (result) {
+        setRouteResult(result);
+      }
+    } catch (error) {
+      console.error('Error getting directions:', (error as Error).message);
+    }
   }
 
   return (
@@ -55,6 +73,7 @@ function App() {
         onOriginChange={setOrigin}
         onDestinationChange={setDestination}
         onGetDirections={handleGetDirections}
+        travelMode={travelMode}
       />
       <Controls
         onZoomIn={handleZoomIn}

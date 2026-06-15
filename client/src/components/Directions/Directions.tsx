@@ -6,6 +6,7 @@ interface DirectionsProps {
   onOriginChange: (value: string) => void
   onDestinationChange: (value: string) => void
   onGetDirections: () => void
+  travelMode: string
 }
 
 function Directions({
