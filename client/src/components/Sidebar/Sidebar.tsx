@@ -2,6 +2,7 @@ import type { GeocodingResult } from "../../services/geocoding";
 import "../SearchBar/SearchBar";
 import SearchBar from "../SearchBar/SearchBar";
 import SearchResults from "../SearchResults/SearchResults";
+import Directions from "../Directions/Directions";
 import "./Sidebar.css";
 
 interface SidebarProps {
@@ -9,9 +10,14 @@ interface SidebarProps {
   onQueryStringChange: (value: string) => void
   results: GeocodingResult[]
   onSelectResult: (result: GeocodingResult) => void
+  origin: string
+  destination: string
+  onOriginChange: (value: string) => void
+  onDestinationChange: (value: string) => void
+  onGetDirections: () => void
 }
 
-function Sidebar({ queryString, onQueryStringChange, results, onSelectResult }: SidebarProps) {
+function Sidebar({ queryString, onQueryStringChange, results, onSelectResult, origin, destination, onOriginChange, onDestinationChange, onGetDirections }: SidebarProps) {
 
   return (
     <div className="sidebar">
@@ -23,6 +29,13 @@ function Sidebar({ queryString, onQueryStringChange, results, onSelectResult }: 
       <SearchResults
         results={results}
         onSelectResult={onSelectResult}
+      />
+      <Directions
+        origin={origin}
+        destination={destination}
+        onOriginChange={onOriginChange}
+        onDestinationChange={onDestinationChange}
+        onGetDirections={onGetDirections}
       />
     </div>
   );

@@ -13,6 +13,8 @@ function App() {
 
   const [queryString, setQueryString] = useState<string>("");
   const { results } = useSearch(queryString);
+  const [origin, setOrigin] = useState<string>("");
+  const [destination, setDestination] = useState<string>("");
 
   const handleZoomIn = () => mapRef.current?.zoomIn();
   const handleZoomOut = () => mapRef.current?.zoomOut();
@@ -36,6 +38,10 @@ function App() {
     setQueryString("");
   }
 
+  const handleGetDirections = () => {
+    console.log(`Get directions called with origin=${origin}, destination=${destination}`);
+  }
+
   return (
     <div className="app">
       <Map onMapReady={(map) => { mapRef.current = map}} />
@@ -44,6 +50,11 @@ function App() {
         onQueryStringChange={setQueryString}
         results={results}
         onSelectResult={handleSelectResult}
+        origin={origin}
+        destination={destination}
+        onOriginChange={setOrigin}
+        onDestinationChange={setDestination}
+        onGetDirections={handleGetDirections}
       />
       <Controls
         onZoomIn={handleZoomIn}

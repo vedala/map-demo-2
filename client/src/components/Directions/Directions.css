@@ -1,0 +1,35 @@
+.directions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.directions input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+.directions input:focus {
+  border-color: #aaa;
+}
+
+.directions button {
+  padding: 0.75rem;
+  background: #3a86ff;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.directions button:hover {
+  background: #2a76ef;
+}
