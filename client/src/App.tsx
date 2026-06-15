@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import maplibregl from "maplibre-gl";
 import Map from "./components/Map/Map";
 import Sidebar from "./components/Sidebar/Sidebar";
@@ -7,6 +7,7 @@ import { useSearch } from "./hooks/useSearch";
 import "./App.css";
 import type { GeocodingResult } from "./services/geocoding";
 import { getRoute } from "./services/routing";
+import type { RouteResult } from "./services/routing";
 
 function App() {
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -45,10 +46,13 @@ function App() {
   const handleGetDirections = async () => {
     if (!origin || !destination) return;
 
+    const [originLat, originLon] = origin.split(',').map(parseFloat);
+    const [destLat, destLon] = destination.split(',').map(parseFloat);
+
     try {
       const result = await getRoute(
-        [parseFloat(origin.split(',')[1]), parseFloat(origin.split(',')[0])],
-        [parseFloat(destination.split(',')[1]), parseFloat(destination.split(',')[0])],
+        [originLon, originLat],
+        [destLon, destLat],
         travelMode
       )
 
@@ -59,6 +63,42 @@ function App() {
       console.error('Error getting directions:', (error as Error).message);
     }
   }
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !routeResult) return;
+
+    if (map.getLayer("route-layer")) {
+      map.removeLayer("route-layer");
+    }
+
+    if (map.getSource("route-source")) {
+      map.removeSource("route-source");
+    }
+
+    map.addSource("route-source", {
+      type: "geojson",
+      data: {
+        type: "Feature",
+        geometry: routeResult.geometry,
+        properties: {},
+      },
+    });
+
+    map.addLayer({
+      id: "route-layer",
+      type: "line",
+      source: "route-source",
+      layout: {
+        "line-join": "round",
+        "line-cap": "round",
+      },
+      paint: {
+        "line-color": "#3a86ff",
+        "line-width": 4,
+      },
+    });
+  }, [routeResult]);
 
   return (
     <div className="app">
