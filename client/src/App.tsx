@@ -12,6 +12,8 @@ import type { RouteResult } from "./services/routing";
 function App() {
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markerRef = useRef<maplibregl.Marker | null>(null);
+  const originMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const destinationMarkerRef = useRef<maplibregl.Marker | null>(null);
 
   const [queryString, setQueryString] = useState<string>("");
   const { results } = useSearch(queryString);
@@ -48,6 +50,17 @@ function App() {
 
     const [originLat, originLon] = origin.split(',').map(parseFloat);
     const [destLat, destLon] = destination.split(',').map(parseFloat);
+
+    originMarkerRef.current?.remove();
+    destinationMarkerRef.current?.remove();
+
+    originMarkerRef.current = new maplibregl.Marker({ color: "#00c853" })
+      .setLngLat([originLon, originLat])
+      .addTo(mapRef.current!);
+
+    destinationMarkerRef.current = new maplibregl.Marker({ color: "#d50000" })
+      .setLngLat([destLon, destLat])
+      .addTo(mapRef.current!);
 
     try {
       const result = await getRoute(
