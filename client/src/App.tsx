@@ -111,6 +111,20 @@ function App() {
         "line-width": 4,
       },
     });
+
+    const coordinates = routeResult.geometry.coordinates as [number, number][];
+
+    const bounds = coordinates.reduce(
+      (acc, coord) => {
+        return [
+          [Math.min(acc[0][0], coord[0]), Math.min(acc[0][1], coord[1])],
+          [Math.max(acc[1][0], coord[0]), Math.max(acc[1][1], coord[1])],
+        ]
+      },
+      [[Infinity, Infinity], [-Infinity, -Infinity]] as [[number, number], [number, number]]
+    );
+
+    map.fitBounds(bounds, { padding: 80 });
   }, [routeResult]);
 
   return (
