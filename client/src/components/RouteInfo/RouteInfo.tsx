@@ -6,8 +6,9 @@ interface RouteInfoProps {
 }
 
 function formatDistance(meters: number): string {
-  const km = meters / 1000;
-  return `${km.toFixed(1)} km`;
+  const miles = meters / 1609.344;
+  const rounded = parseFloat(miles.toFixed(1));
+  return `${rounded} ${rounded === 1 ? 'mile' : 'miles'}`;
 }
 
 function formatDuration(seconds: number): string {
