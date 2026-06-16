@@ -29,12 +29,12 @@ export default {
 			headers: request.headers,
 		});
 
+		const responseHeaders = new Headers(response.headers);
+		responseHeaders.set('Access-Control-Allow-Origin', '*');
+
 		return new Response(response.body, {
 			status: response.status,
-			headers: {
-				...Object.fromEntries(response.headers),
-				'Access-Control-Allow-Origin': '*',
-			},
+			headers: responseHeaders,
 		});
 	},
 }
