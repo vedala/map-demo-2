@@ -7,6 +7,7 @@ interface DirectionsProps {
   onDestinationChange: (value: string) => void
   onGetDirections: () => void
   travelMode: string
+  onClear: () => void
 }
 
 function Directions({
@@ -15,6 +16,7 @@ function Directions({
   onOriginChange,
   onDestinationChange,
   onGetDirections,
+  onClear,
 }: DirectionsProps) {
   return (
     <div className="directions">
@@ -31,6 +33,7 @@ function Directions({
         placeholder="To"
       />
       <button onClick={onGetDirections}>Get Directions</button>
+      <button className="clear-button" onClick={onClear}>Clear</button>
     </div>
   )
 }

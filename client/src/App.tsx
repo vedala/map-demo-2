@@ -90,6 +90,23 @@ function App() {
     }
   }
 
+  const handleClearRoute = () => {
+    setOrigin("");
+    setDestination("");
+    setRouteResult(null);
+
+    originMarkerRef.current?.remove();
+    originMarkerRef.current = null;
+    destinationMarkerRef.current?.remove();
+    destinationMarkerRef.current = null;
+
+    const map = mapRef.current;
+    if (map) {
+      if (map.getLayer("route-layer")) map.removeLayer("route-layer");
+      if (map.getSource("route-source")) map.removeSource("route-source");
+    }
+  }
+
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !routeResult) return;
@@ -162,6 +179,7 @@ function App() {
         onGetDirections={handleGetDirections}
         travelMode={travelMode}
         routeResult={routeResult}
+        onClear={handleClearRoute}
       />
       <Controls
         onZoomIn={handleZoomIn}
