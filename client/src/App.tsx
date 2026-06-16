@@ -148,6 +148,7 @@ function App() {
         onDestinationChange={setDestination}
         onGetDirections={handleGetDirections}
         travelMode={travelMode}
+        routeResult={routeResult}
       />
       <Controls
         onZoomIn={handleZoomIn}
