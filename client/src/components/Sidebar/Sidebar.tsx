@@ -3,7 +3,9 @@ import "../SearchBar/SearchBar";
 import SearchBar from "../SearchBar/SearchBar";
 import SearchResults from "../SearchResults/SearchResults";
 import Directions from "../Directions/Directions";
+import RouteInfo from "../RouteInfo/RouteInfo";
 import "./Sidebar.css";
+import type { RouteResult } from "../../services/routing";
 
 interface SidebarProps {
   queryString: string
@@ -16,9 +18,10 @@ interface SidebarProps {
   onDestinationChange: (value: string) => void
   onGetDirections: () => void
   travelMode: string
+  routeResult: RouteResult | null
 }
 
-function Sidebar({ queryString, onQueryStringChange, results, onSelectResult, origin, destination, onOriginChange, onDestinationChange, onGetDirections, travelMode }: SidebarProps) {
+function Sidebar({ queryString, onQueryStringChange, results, onSelectResult, origin, destination, onOriginChange, onDestinationChange, onGetDirections, travelMode, routeResult }: SidebarProps) {
 
   return (
     <div className="sidebar">
@@ -39,6 +42,12 @@ function Sidebar({ queryString, onQueryStringChange, results, onSelectResult, or
         onGetDirections={onGetDirections}
         travelMode={travelMode}
       />
+      {routeResult && (
+        <RouteInfo
+          distance={routeResult.distance}
+          duration={routeResult.duration}
+        />
+      )}
     </div>
   );
 }
