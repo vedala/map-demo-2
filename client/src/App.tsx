@@ -5,7 +5,7 @@ import Sidebar from "./components/Sidebar/Sidebar";
 import Controls from "./components/Controls/Controls";
 import { useSearch } from "./hooks/useSearch";
 import "./App.css";
-import type { GeocodingResult } from "./services/geocoding";
+import { searchPlaces, type GeocodingResult } from "./services/geocoding";
 import { getRoute } from "./services/routing";
 import type { RouteResult } from "./services/routing";
 
@@ -48,21 +48,23 @@ function App() {
   const handleGetDirections = async () => {
     if (!origin || !destination) return;
 
-    const [originLat, originLon] = origin.split(',').map(parseFloat);
-    const [destLat, destLon] = destination.split(',').map(parseFloat);
-
-    originMarkerRef.current?.remove();
-    destinationMarkerRef.current?.remove();
-
-    originMarkerRef.current = new maplibregl.Marker({ color: "#00c853" })
-      .setLngLat([originLon, originLat])
-      .addTo(mapRef.current!);
-
-    destinationMarkerRef.current = new maplibregl.Marker({ color: "#d50000" })
-      .setLngLat([destLon, destLat])
-      .addTo(mapRef.current!);
-
     try {
+
+      const [originResults, destinationResults] = await Promise.all([
+        searchPlaces(origin),
+        searchPlaces(destination),
+      ]);
+
+      if (!originResults.length || !destinationResults.length) {
+        console.error("Could not find one or both locations");
+        return;
+      }
+
+      const originLat = parseFloat(originResults[0].lat);
+      const originLon = parseFloat(originResults[0].lon);
+      const destLat = parseFloat(destinationResults[0].lat);
+      const destLon = parseFloat(destinationResults[0].lon);
+
       const result = await getRoute(
         [originLon, originLat],
         [destLon, destLat],
@@ -71,6 +73,17 @@ function App() {
 
       if (result) {
         setRouteResult(result);
+
+        originMarkerRef.current?.remove();
+        destinationMarkerRef.current?.remove();
+
+        originMarkerRef.current = new maplibregl.Marker({ color: "#00c853" })
+          .setLngLat([originLon, originLat])
+          .addTo(mapRef.current!);
+
+        destinationMarkerRef.current = new maplibregl.Marker({ color: "#d50000" })
+          .setLngLat([destLon, destLat])
+          .addTo(mapRef.current!);
       }
     } catch (error) {
       console.error('Error getting directions:', (error as Error).message);
