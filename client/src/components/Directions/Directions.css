@@ -33,3 +33,17 @@
 .directions button:hover {
   background: #2a76ef;
 }
+
+.clear-button {
+  padding: 0.75rem;
+  background: white;
+  color: #666;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background: #f5f5f5;
+}

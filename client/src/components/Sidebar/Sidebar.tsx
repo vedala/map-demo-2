@@ -19,9 +19,10 @@ interface SidebarProps {
   onGetDirections: () => void
   travelMode: string
   routeResult: RouteResult | null
+  onClear: () => void
 }
 
-function Sidebar({ queryString, onQueryStringChange, results, onSelectResult, origin, destination, onOriginChange, onDestinationChange, onGetDirections, travelMode, routeResult }: SidebarProps) {
+function Sidebar({ queryString, onQueryStringChange, results, onSelectResult, origin, destination, onOriginChange, onDestinationChange, onGetDirections, travelMode, routeResult, onClear }: SidebarProps) {
 
   return (
     <div className="sidebar">
@@ -41,6 +42,7 @@ function Sidebar({ queryString, onQueryStringChange, results, onSelectResult, or
         onDestinationChange={onDestinationChange}
         onGetDirections={onGetDirections}
         travelMode={travelMode}
+        onClear={onClear}
       />
       {routeResult && (
         <RouteInfo
