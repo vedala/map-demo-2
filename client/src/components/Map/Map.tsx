@@ -2,8 +2,7 @@ import { useEffect, useRef } from "react";
 import maplibregl from "maplibre-gl";
 import "./Map.css";
 
-const MAPTILER_KEY = import.meta.env.VITE_MAPTILER_KEY;
-const STYLE_URL = `https://api.maptiler.com/maps/dataviz/style.json?key=${MAPTILER_KEY}`;
+const STYLE_URL = `${import.meta.env.VITE_WORKER_URL}/maps/dataviz/style.json`;
 
 interface MapProps {
   onMapReady: (map: maplibregl.Map) => void
@@ -14,7 +13,7 @@ function Map({ onMapReady }: MapProps) {
   const mapRef = useRef<maplibregl.Map | null>(null);
 
   useEffect(() => {
-    if (!MAPTILER_KEY || !containerRef.current) return;
+    if (!containerRef.current) return;
 
     const map = new maplibregl.Map({
       container: containerRef.current,
@@ -33,18 +32,6 @@ function Map({ onMapReady }: MapProps) {
       mapRef.current = null;
     };
   }, []);
-
-  if (!MAPTILER_KEY) {
-    return (
-      <div className="map-error">
-        <p>Map failed to load: missing API key.</p>
-        <p>
-          Create <code>client/.env</code> with{" "}
-          <code>VITE_MAPTILER_KEY=your_key</code> and restart the dev server.
-        </p>
-      </div>
-    );
-  }
 
   return <div ref={containerRef} className="map-container" />;
 }
