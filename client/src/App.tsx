@@ -144,8 +144,11 @@ function App() {
 
     const coordinates = routeResult.geometry.coordinates as [number, number][];
 
+    type LngLatTuple = [number, number];
+    type BoundsTuple = [LngLatTuple, LngLatTuple];
+
     const bounds = coordinates.reduce(
-      (acc, coord) => {
+      (acc, coord): BoundsTuple => {
         return [
           [Math.min(acc[0][0], coord[0]), Math.min(acc[0][1], coord[1])],
           [Math.max(acc[1][0], coord[0]), Math.max(acc[1][1], coord[1])],
