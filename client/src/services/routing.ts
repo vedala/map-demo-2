@@ -12,7 +12,7 @@ export async function getRoute(
   destination: [number, number],
   mode: 'driving'
 ) : Promise<RouteResult | null> {
-  const url = `http://router.project-osrm.org/route/v1/${mode}/${origin[0]},${origin[1]};${destination[0]},${destination[1]}?overview=full&geometries=geojson`;
+  const url = `https://router.project-osrm.org/route/v1/${mode}/${origin[0]},${origin[1]};${destination[0]},${destination[1]}?overview=full&geometries=geojson`;
 
   try {
     const response = await axios.get(url);
