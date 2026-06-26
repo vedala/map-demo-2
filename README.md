@@ -1,1 +1,7 @@
-# map-demo-2
+# Maps Clone
+
+## Deployed to following location
+
+```
+https://nimble-sunshine-90ec2e.netlify.app/
+```
